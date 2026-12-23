@@ -1,11 +1,11 @@
-# Approximating a matrix with its own rows and columns
+# CUR factorization
 
-How much of an image can you reconstruct from a handful of rows and columns? I used that question to explore CUR factorization.
+I took two rows and two columns from a small matrix and used them to estimate the whole thing. The numbers below show which entries changed the most.
 
-In the [notebook](The%20CUR%20factorization.ipynb), **C** holds selected columns, **R** holds selected rows and **U** connects them. Multiplying the three gives an approximation of the original matrix. One useful feature is that you can trace the selected rows and columns back to the original data.
+![Original four by three matrix beside its CUR approximation](figure.svg)
 
-## Try it
+For this example, I used the first and last rows and the last two columns. The selected columns form C, the selected rows form R, and the notebook calculates a smaller matrix U that connects them. Multiplying C, U and R gives the estimate on the right.
 
-Open the notebook in Jupyter with NumPy, pandas, Pillow and Matplotlib. The image example reads `baboon.png` in grayscale. The second example reads `supreme_court.csv`. Put the relevant file in the notebook’s working directory before running that section.
+[Open the notebook](The%20CUR%20factorization.ipynb)
 
-For the image, compare the outline and the fine texture as you change how many rows and columns you keep.
+The first example only needs NumPy. Later sections use Pillow, pandas and Matplotlib to work with `baboon.png` and `supreme_court.csv`.
